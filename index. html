@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Siswa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #999;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2471a3;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2471a3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #154360;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>BIODATA SISWA</h1>
+
+    <form>
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="Masukkan nama lengkap">
+
+        <label>NIS</label>
+        <input type="text" placeholder="Masukkan NIS">
+
+        <label>Tempat, Tanggal Lahir</label>
+        <input type="text" placeholder="Contoh: Bandung, 10 Mei 2008">
+
+        <label>Jenis Kelamin</label>
+        <select>
+            <option>Pilih Jenis Kelamin</option>
+            <option>Laki-laki</option>
+            <option>Perempuan</option>
+        </select>
+
+        <label>Agama</label>
+        <input type="text" placeholder="Masukkan agama">
+
+        <label>Kelas</label>
+        <input type="text" placeholder="Masukkan kelas">
+
+        <label>Jurusan</label>
+        <input type="text" placeholder="Masukkan jurusan">
+
+        <label>Alamat</label>
+        <textarea rows="3" placeholder="Masukkan alamat"></textarea>
+
+        <label>No. HP</label>
+        <input type="tel" placeholder="Masukkan nomor HP">
+
+        <button type="submit">Simpan Biodata</button>
+    </form>
+</div>
+
+</body>
+</html>
