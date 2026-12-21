@@ -1,74 +1,97 @@
 
-// ===================================
-// JAVASCRIPT BIODATA SISWA
-// ===================================
+// ========================================
+// BIODATA SISWA JAVASCRIPT
+// ========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Mengambil elemen form
-    const form = document.querySelector("form");
+    // Mengambil elemen formulir
+    const formulir = document.querySelector("form");
 
-    // Jika form tidak ditemukan
-    if (!form) {
+    // Jika formulir tidak ditemukan
+    if (!formulir) {
         console.error("Form biodata tidak ditemukan!");
         return;
     }
 
-    // Membuat tempat untuk menampilkan hasil
-    const hasil = document.createElement("div");
-    hasil.id = "hasilBiodata";
-    hasil.style.marginTop = "20px";
-    hasil.style.padding = "20px";
-    hasil.style.borderRadius = "10px";
-    hasil.style.backgroundColor = "#f1f5f9";
-    hasil.style.display = "none";
+    // Membuat tempat untuk menampilkan hasil biodata
+    let hasilBiodata = document.getElementById("hasilBiodata");
 
-    form.insertAdjacentElement("afterend", hasil);
+    if (!hasilBiodata) {
+        hasilBiodata = document.createElement("div");
+        hasilBiodata.id = "hasilBiodata";
+        formulir.insertAdjacentElement("afterend", hasilBiodata);
+    }
 
     // Proses ketika tombol simpan ditekan
-    form.addEventListener("submit", function (event) {
+    formulir.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
         // Mengambil semua input
-        const input = form.querySelectorAll(
+        const input = formulir.querySelectorAll(
             'input:not([type="submit"]):not([type="button"])'
         );
 
+        // Mengambil data dari formulir
         const nama = input[0]?.value.trim() || "";
         const nis = input[1]?.value.trim() || "";
-        const tempatTanggalLahir = input[2]?.value.trim() || "";
-        const agama = input[3]?.value.trim() || "";
-        const kelas = input[4]?.value.trim() || "";
-        const jurusan = input[5]?.value.trim() || "";
-        const noHp = input[6]?.value.trim() || "";
+        const tempat = input[2]?.value.trim() || "";
+        const tanggalLahir = input[3]?.value || "";
+        const agama = input[4]?.value.trim() || "";
+        const kelas = input[5]?.value.trim() || "";
+        const jurusan = input[6]?.value.trim() || "";
+        const noHp = input[7]?.value.trim() || "";
 
-        const jenisKelamin =
-            form.querySelector("select")?.value || "";
-
-        const alamat =
-            form.querySelector("textarea")?.value.trim() || "";
+        // Mengambil jenis kelamin dan alamat
+        const jenisKelamin = formulir.querySelector("select")?.value || "";
+        const alamat = formulir.querySelector("textarea")?.value.trim() || "";
 
         // Memeriksa data kosong
         if (
-            !nama || !nis || !tempatTanggalLahir ||
-            !agama || !kelas || !jurusan ||
-            !noHp || !jenisKelamin || !alamat
+            !nama ||
+            !nis ||
+            !tempat ||
+            !tanggalLahir ||
+            !agama ||
+            !kelas ||
+            !jurusan ||
+            !noHp ||
+            !jenisKelamin ||
+            !alamat
         ) {
             alert("Harap isi semua data biodata terlebih dahulu!");
             return;
         }
 
+        // Memeriksa nomor HP
+        if (!/^[0-9]+$/.test(noHp)) {
+            alert("Nomor HP harus berupa angka!");
+            return;
+        }
+
+        // Mengubah format tanggal
+        const tanggal = new Date(tanggalLahir);
+        const formatTanggal = tanggal.toLocaleDateString("id-ID", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
         // Menampilkan hasil biodata
-        hasil.innerHTML = "";
+        hasilBiodata.innerHTML = "";
 
         const judul = document.createElement("h2");
-        judul.textContent = "Biodata Siswa Berhasil Disimpan";
+        judul.textContent = "HASIL BIODATA SISWA";
 
-        const data = [
+        hasilBiodata.appendChild(judul);
+
+        // Data yang akan ditampilkan
+        const dataBiodata = [
             ["Nama Lengkap", nama],
             ["NIS", nis],
-            ["Tempat, Tanggal Lahir", tempatTanggalLahir],
+            ["Tempat Lahir", tempat],
+            ["Tanggal Lahir", formatTanggal],
             ["Jenis Kelamin", jenisKelamin],
             ["Agama", agama],
             ["Kelas", kelas],
@@ -77,25 +100,31 @@ document.addEventListener("DOMContentLoaded", function () {
             ["No. HP", noHp]
         ];
 
-        hasil.appendChild(judul);
+        // Menampilkan setiap data
+        dataBiodata.forEach(function (data) {
 
-        data.forEach(function (item) {
             const paragraf = document.createElement("p");
+
             const label = document.createElement("strong");
+            label.textContent = data[0] + " : ";
 
-            label.textContent = item[0] + " : ";
+            const isi = document.createElement("span");
+            isi.textContent = data[1];
+
             paragraf.appendChild(label);
-            paragraf.appendChild(
-                document.createTextNode(item[1])
-            );
+            paragraf.appendChild(isi);
 
-            hasil.appendChild(paragraf);
+            hasilBiodata.appendChild(paragraf);
+
         });
 
-        // Menampilkan hasil
-        hasil.style.display = "block";
-
+        // Pesan berhasil
         alert("Biodata siswa berhasil disimpan!");
+
+        // Mengarahkan tampilan ke hasil biodata
+        hasilBiodata.scrollIntoView({
+            behavior: "smooth"
+        });
 
     });
 
