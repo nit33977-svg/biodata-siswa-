@@ -1,0 +1,105 @@
+
+/* PENGATURAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* TAMPILAN BODY */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #333;
+}
+
+/* KOTAK BIODATA */
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* JUDUL */
+h1 {
+    text-align: center;
+    color: #5b21b6;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* LABEL FORM */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* INPUT DAN PILIHAN */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: #fafafa;
+}
+
+/* EFEK SAAT DIKLIK */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #7c3aed;
+    background-color: white;
+    box-shadow: 0 0 5px rgba(124, 58, 237, 0.3);
+}
+
+/* AREA ALAMAT */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* TOMBOL SIMPAN */
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* EFEK TOMBOL */
+button:hover {
+    background-color: #5b21b6;
+    transform: scale(1.02);
+}
+
+/* TAMPILAN HP */
+@media screen and (max-width: 600px) {
+    .container {
+        width: 100%;
+        padding: 20px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
